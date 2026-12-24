@@ -34,7 +34,7 @@ public class StudentLessonEnrollController {
 	}
 
 	@DeleteMapping("/student/{studentId}")
-	public String removeStudent(Long studentId) {
+	public String removeStudent(@PathVariable Long studentId) {
 		studentService.removeStudent(studentId);
 		return "Student with Id:" + studentId + " has been removed.";
 	}

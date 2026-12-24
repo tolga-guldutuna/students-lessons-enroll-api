@@ -46,8 +46,7 @@ public class LessonService {
 			throw new StudentLessonIllegalStateException("Failed to unregister Student. Invalid LessonId :: " + lessonId);
 		}
 		Lesson lesson = lessonOptional.get();
-		lesson.setStudents(students);
-		students.remove(lesson.getStudents());
+		lesson.getStudents().removeAll(students);
 		lessonRepository.save(lesson);
 	}
 
